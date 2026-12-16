@@ -14,12 +14,12 @@ jobs:
       - name: Installation des dépendances
         run: npm ci
       - name: Lancement des tests
-        run: npm test -- --json --outputFile=jest-results.json
+        run: npm run test -- --run --reporter=json --outputFile=./test-results/index.json
       - name: Enregistrement des résultats des tests
         uses: actions/upload-artifact@v7
         with:
           name: resultats-test
-          path: jest-results.json
+          path: ./test-results/index.json
       - name: Résumé de la phase de test
         run: |
           echo "Tests terminés"
